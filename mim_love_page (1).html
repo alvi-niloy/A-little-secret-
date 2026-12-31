@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091d">
+<title>For Mim ♡</title>
+<style>
+:root{--bg:#10091d;--panel:#1b1030;--pink:#f1b9e8;--lav:#c9a7ff;--muted:#c9bddb}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 10%,#392052 0%,#1b102d 38%,#0c0815 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 12% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 82% 14%,#e9c8ff 99%,transparent),radial-gradient(1px 1px at 68% 73%,#fff 99%,transparent),radial-gradient(1px 1px at 28% 82%,#e9c8ff 99%,transparent),radial-gradient(1px 1px at 92% 53%,#fff 99%,transparent);background-size:230px 190px}
+.wrap{width:min(720px,92vw);margin:0 auto;padding:38px 0 28px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#d9c5f5;font:12px/1.4 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.music{border:1px solid #8d6bb7;background:#241536;color:#f5dfff;border-radius:30px;padding:10px 14px;font-size:12px;letter-spacing:.5px;cursor:pointer}
+.card{margin:42px auto 0;text-align:center;padding:clamp(25px,6vw,58px) clamp(20px,6vw,58px);border:1px solid #765395;border-radius:28px;background:linear-gradient(145deg,rgba(50,30,75,.82),rgba(20,12,35,.9));box-shadow:0 24px 90px #05030b99, inset 0 1px #ffffff16;position:relative;overflow:hidden}
+.card:before,.card:after{content:"✦";position:absolute;color:#cdaaff88;font-size:22px}.card:before{top:22px;left:24px}.card:after{bottom:22px;right:24px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#d8b9f7}
+h1{font-size:clamp(43px,10vw,76px);font-weight:normal;line-height:1;margin:20px 0 10px;color:#f5d7ff;text-shadow:0 0 28px #c78aff66}
+.heart{font-size:30px;color:#e7b5ff;animation:pulse 1.8s ease-in-out infinite;display:inline-block}
+.rule{height:1px;width:74px;margin:25px auto;background:linear-gradient(90deg,transparent,#bd91ec,transparent)}
+.intro{font:14px Arial,sans-serif;color:#d8cbe6;letter-spacing:1px}
+.message{font-size:clamp(19px,4vw,25px);line-height:1.75;color:#f0e4f8;max-width:540px;margin:27px auto 0}
+.signature{margin-top:30px;color:#d9b8f2;font-style:italic;font-size:19px}
+.open{margin-top:34px;padding:13px 23px;border:1px solid #b58ad9;border-radius:30px;background:#8c5db0;color:white;font:13px Arial,sans-serif;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 28px #8d5eb044}
+.note{display:none;margin:22px auto 0;padding:20px;max-width:470px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff20;color:#e8d9f5;line-height:1.7;font-size:16px}
+.note.show{display:block;animation:rise .7s ease}
+.footer{text-align:center;color:#9d8bab;font:11px Arial,sans-serif;letter-spacing:1.5px;margin:25px 0}
+.float{position:fixed;bottom:-30px;color:#d8aaff88;animation:floatUp linear infinite;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.18);text-shadow:0 0 24px #e9aaff}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:480px){.wrap{padding-top:22px}.card{margin-top:28px}.top{font-size:10px}.message{line-height:1.65}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>A little page, just for you</span><button class="music" id="musicBtn" type="button">♫ Play soft music</button></div>
+  <main class="card">
+    <div class="eyebrow">A little something from my heart</div>
+    <h1>Hey, Mim</h1>
+    <div class="heart">♡</div>
+    <div class="rule"></div>
+    <div class="intro">THERE'S SOMETHING I WANT YOU TO KNOW</div>
+    <p class="message">I love you, Mim. You're special to me. In these past few days, I've genuinely fallen in love with you. I really do love you, my dear. Just don't let go of my hand. I'll show you that true love still exists.</p>
+    <div class="signature">With all my affection, ♡</div>
+    <button class="open" id="openBtn" type="button">A tiny surprise for you ✧</button>
+    <div class="note" id="note">No grand words can say it perfectly. I just hope this little page reminds you how much you mean to me. ♡</div>
+  </main>
+  <div class="footer">MADE WITH LOVE · FOR MIM</div>
+</div>
+<script>
+const openBtn=document.getElementById('openBtn'),note=document.getElementById('note');
+openBtn.addEventListener('click',()=>{note.classList.toggle('show');openBtn.textContent=note.classList.contains('show')?'Close the little note ♡':'A tiny surprise for you ✧'});
+for(let i=0;i<13;i++){const el=document.createElement('span');el.className='float';el.textContent=i%2?'♡':'✦';el.style.left=(Math.random()*100)+'vw';el.style.animationDuration=(12+Math.random()*15)+'s';el.style.animationDelay=(-Math.random()*22)+'s';el.style.fontSize=(12+Math.random()*16)+'px';document.body.appendChild(el)}
+let ctx,osc,gain,playing=false;
+const btn=document.getElementById('musicBtn');
+function startMusic(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();
+  gain=ctx.createGain();gain.gain.value=.018;gain.connect(ctx.destination);
+  // A quiet, original three-note ambient pattern (not a commercial recording).
+  const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let idx=0;
+  function play(){if(!playing)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[idx++%notes.length];g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(.55,ctx.currentTime+.18);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.45);o.connect(g);g.connect(gain);o.start();o.stop(ctx.currentTime+1.5);setTimeout(play,850)}
+  play();
+}
+btn.addEventListener('click',()=>{playing=!playing;if(playing){startMusic();btn.textContent='♫ Music on · pause'}else{if(gain)gain.gain.setTargetAtTime(0,ctx.currentTime,.08);btn.textContent='♫ Play soft music'}});
+</script>
+</body>
+</html>
